@@ -8,6 +8,7 @@ pkgs.mkShell {
     # corepack
     typescript
     typescript-language-server
+    tailwindcss-language-server
     vscode-langservers-extracted
     prettier
     eslint
