@@ -1,0 +1,58 @@
+# Standalone home-manager config for a Kali VM (non-NixOS, Nix installed via
+# the official installer). Only sets up the shell from ../home-manager/modules/cli.
+#
+# Inside the VM, from a clone of this repo:
+#   nix --extra-experimental-features 'nix-command flakes' \
+#     run home-manager/release-26.05 -- switch -b backup --flake .#kali
+# Afterwards: `home-manager switch --flake .` (or `nh home switch .`)
+{ lib, pkgs, ... }:
+let
+  # nix-daemon.sh sets a once-only guard (__ETC_PROFILE_NIX_SOURCED). If it's
+  # left set, Debian's /etc/profile can reset PATH afterwards and the
+  # installer's own hooks skip re-adding nix, so drop the guard each time.
+  sourceNix = ''
+    if [[ -e /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]]; then
+      . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+      unset __ETC_PROFILE_NIX_SOURCED
+    fi
+    typeset -U path
+  '';
+in
+{
+  imports = [ ../home-manager/modules/cli ];
+
+  # Kali's default account; change both if your VM user differs.
+  home = {
+    username = "kali";
+    homeDirectory = "/home/kali";
+  };
+
+  # Fixes XDG_DATA_DIRS, locales, terminfo etc. for nix packages on a
+  # non-NixOS distro.
+  targets.genericLinux.enable = true;
+
+  # Writes ~/.config/nix/nix.conf so flakes (and the direnv `use dev` shells)
+  # work without passing --extra-experimental-features every time.
+  nix = {
+    package = pkgs.nix;
+    settings.experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+  };
+
+  programs.zsh = {
+    # Non-interactive shells too (e.g. `ssh kali some-command`)
+    envExtra = sourceNix;
+    # Again at the top of .zshrc, after all of Kali's /etc startup files have
+    # run, so oh-my-zsh plugins (zoxide, fzf) can find their binaries.
+    initContent = lib.mkOrder 500 sourceNix;
+  };
+
+  # Puts the `home-manager` CLI on PATH for later switches
+  programs.home-manager.enable = true;
+
+  # Set to the release this VM was first switched with; don't bump on upgrades.
+  # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
+  home.stateVersion = "26.05";
+}

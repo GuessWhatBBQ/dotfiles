@@ -47,7 +47,7 @@
       inherit (self) outputs;
     in
     {
-      # Your custom packages and modifications, exported as overlays
+      # Custom packages and modifications, exported as overlays
       overlays = import ./overlays { inherit inputs; };
       # NixOS configuration entrypoint
       # Available through 'nixos-rebuild --flake .#your-hostname'
@@ -56,8 +56,23 @@
           specialArgs = {
             inherit inputs outputs;
           };
-          # > Our main nixos configuration file <
-          modules = [ ./nixos/configuration.nix ];
+          modules = [ ./hosts/default.nix ];
+        };
+      };
+
+      # Standalone home-manager configuration entrypoint.
+      # Available through 'home-manager switch --flake .#hostname'
+      homeConfigurations = {
+        kali = inputs.home-manager.lib.homeManagerConfiguration {
+          pkgs = import nixpkgs {
+            system = "x86_64-linux";
+            overlays = [ outputs.overlays.unstable-packages ];
+            config.allowUnfree = true;
+          };
+          extraSpecialArgs = {
+            inherit inputs outputs;
+          };
+          modules = [ ./hosts/kali.nix ];
         };
       };
     };

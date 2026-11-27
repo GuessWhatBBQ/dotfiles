@@ -14,4 +14,11 @@
     hm-activation = true;
     backup = false;
   };
+
+  # Required since nix4nvchad home-manager module does not provide the
+  # default editor config
+  home.sessionVariables = {
+    EDITOR = "nvim";
+    VISUAL = "nvim";
+  };
 }

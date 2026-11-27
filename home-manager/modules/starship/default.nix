@@ -12,16 +12,18 @@
         "([](fg:052 bg:prev_bg)[ $status](bg:052))"
         "([](fg:090 bg:prev_bg)[ $shlvl](bg:090))"
         "([](fg:053 bg:prev_bg)[ $bun$c$golang$haskell$java$nix_shell$nodejs$python$rust$terraform](bg:053))"
-        "$username\n$character\n"
+        "([](fg:017 bg:prev_bg)[ $username](bg:017))"
+        "\n$character\n"
       ];
 
       add_newline = false;
       continuation_prompt = "[ ](fg:012)";
+      # Only shown over SSH or as root, as the rightmost segment
       username = {
         show_always = false;
-        style_user = "bg:#9A348E";
-        style_root = "bg:#9A348E";
-        format = "[$user]($style)";
+        style_user = "bg:017";
+        style_root = "bg:017 fg:red bold";
+        format = "[$user]($style) ";
       };
       character = {
         success_symbol = "[](fg:012)";
