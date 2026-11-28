@@ -56,10 +56,15 @@ in
   # windows around.
   programs.wezterm.settings.window_decorations = lib.mkForce "TITLE | RESIZE";
 
-  # Fonts the wezterm config asks for. On the main machine these come from
-  # nixos/modules/font; here home-manager installs them for the user.
   fonts.fontconfig.enable = true;
   home.packages = with pkgs; [
+    # Use the nix from the pinned nixpkgs as the client (the installer's
+    # daemon keeps running). The installer ships a newer nix whose log
+    # messages the pinned nix-output-monitor (used by `nh`) can't parse yet.
+    nix
+
+    # Fonts the wezterm config asks for. On the main machine these come from
+    # nixos/modules/font; here home-manager installs them for the user.
     nerd-fonts.fira-mono
     nerd-fonts.symbols-only
     dejavu_fonts
