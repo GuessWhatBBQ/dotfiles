@@ -1,5 +1,5 @@
-# Standalone home-manager config for a Kali VM (non-NixOS, Nix installed via
-# the official installer). Only sets up the shell from ../home-manager/modules/cli.
+# Standalone home-manager config for a Kali VM. Sets up the shell from
+# ../home-manager/modules/cli and the wezterm config.
 #
 # Inside the VM, from a clone of this repo:
 #   nix --extra-experimental-features 'nix-command flakes' \
@@ -19,7 +19,10 @@ let
   '';
 in
 {
-  imports = [ ../home-manager/modules/cli ];
+  imports = [
+    ../home-manager/modules/cli
+    ../home-manager/modules/wezterm
+  ];
 
   # Kali's default account; change both if your VM user differs.
   home = {
@@ -48,6 +51,20 @@ in
     # run, so oh-my-zsh plugins (zoxide, fzf) can find their binaries.
     initContent = lib.mkOrder 500 sourceNix;
   };
+
+  # The main machine runs a tiling WM; Kali's desktop needs a title bar to move
+  # windows around.
+  programs.wezterm.settings.window_decorations = lib.mkForce "TITLE | RESIZE";
+
+  # Fonts the wezterm config asks for. On the main machine these come from
+  # nixos/modules/font; here home-manager installs them for the user.
+  fonts.fontconfig.enable = true;
+  home.packages = with pkgs; [
+    nerd-fonts.fira-mono
+    nerd-fonts.symbols-only
+    dejavu_fonts
+    noto-fonts # Noto Sans Bengali
+  ];
 
   # Puts the `home-manager` CLI on PATH for later switches
   programs.home-manager.enable = true;
