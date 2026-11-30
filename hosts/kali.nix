@@ -5,6 +5,14 @@
 #   nix --extra-experimental-features 'nix-command flakes' \
 #     run home-manager/release-26.05 -- switch -b backup --flake .#kali
 # Afterwards: `home-manager switch --flake .` (or `nh home switch .`)
+#
+# home.username/homeDirectory are set per account in flake.nix (mkKali):
+#   .#kali       -> kali, /home/kali
+#   .#kali-root  -> root, /root. Same setup for root; run the switch as root:
+#     sudo -i
+#     nix --extra-experimental-features 'nix-command flakes' \
+#       run home-manager/release-26.05 -- switch -b backup --flake /home/kali/<repo>#kali-root
+#   and make sure root's login shell is zsh: `chsh -s /usr/bin/zsh root`
 { lib, pkgs, ... }:
 let
   # nix-daemon.sh sets a once-only guard (__ETC_PROFILE_NIX_SOURCED). If it's
@@ -23,12 +31,6 @@ in
     ../home-manager/modules/cli
     ../home-manager/modules/wezterm
   ];
-
-  # Kali's default account; change both if your VM user differs.
-  home = {
-    username = "kali";
-    homeDirectory = "/home/kali";
-  };
 
   # Fixes XDG_DATA_DIRS, locales, terminfo etc. for nix packages on a
   # non-NixOS distro.

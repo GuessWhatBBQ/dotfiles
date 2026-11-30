@@ -9,6 +9,7 @@
     allowedBridges = [
       "virbr0"
     ];
+    qemu.vhostUserPackages = with pkgs; [ virtiofsd ];
   };
   virtualisation.spiceUSBRedirection.enable = true;
 
