@@ -17,5 +17,4 @@
   programs.bat.enable = true;
   programs.btop.enable = true;
   programs.aria2.enable = true;
-  programs.ranger.enable = true;
 }
