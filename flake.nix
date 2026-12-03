@@ -66,7 +66,7 @@
       };
 
       # Standalone home-manager configurations
-      # Available through 'home-manager switch --flake .#name'
+      # Available through 'home-manager switch --flake .#name' or 'nh home switch -c name .'
       homeConfigurations =
         let
           mkHome =
