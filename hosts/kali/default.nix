@@ -55,6 +55,8 @@ in
   # nixos/modules/font; here home-manager installs them for the user.
   fonts.fontconfig.enable = true;
   home.packages = with pkgs; [
+    penelope
+
     nerd-fonts.fira-mono
     nerd-fonts.symbols-only
     dejavu_fonts
