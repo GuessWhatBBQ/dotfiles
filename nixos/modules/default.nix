@@ -3,6 +3,7 @@
     ./audio
     ./bluetooth
     ./bootloader
+    ./console
     ./filesystem
     ./font
     ./gns

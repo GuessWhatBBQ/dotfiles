@@ -5,13 +5,13 @@ let
     modified = {
       hyprmoncfg = prev.hyprmoncfg.overrideAttrs (
         finalAttrs: previousAttrs: {
-          version = "1.28.0";
+          version = "1.30.1";
           src = prev.fetchFromGitHub {
             inherit (previousAttrs.src) owner repo;
             tag = "v${finalAttrs.version}";
-            hash = "sha256-BK2vnR1cltmy4ngP6blRSLvKk/FOT1ILusU0meb9X90=";
+            hash = "sha256-0wVEKbhBUPemwZvkWqXJiwgXZGz+txLZdGP9Cb6vkLo=";
           };
-          vendorHash = "sha256-wpSKWfc8EO+luoICZmxsrQitBD2M+1zPDNukLCF0+/Y=";
+          vendorHash = "sha256-KDPXcRNojmIbn0X0dXIt+VZGv2AnI5URMaAO0ZgibNg=";
           doCheck = false;
         }
       );

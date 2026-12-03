@@ -34,6 +34,11 @@
     };
 
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
+
+    bootvine = {
+      url = "git+https://codeberg.org/wvhulle/bootvine";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
