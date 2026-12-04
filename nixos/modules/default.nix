@@ -15,6 +15,7 @@
     ./printing
     ./shell
     ./udev
+    ./upstream-watch
     ./user
     ./wireguard
     ./virtualization

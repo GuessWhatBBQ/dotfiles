@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
 
   programs.bandwhich.enable = true;
@@ -10,7 +10,10 @@
     package = pkgs.unstable.hyprland;
     portalPackage = pkgs.unstable.xdg-desktop-portal-hyprland;
   };
-
+  programs.kdeconnect = {
+    enable = true;
+    package = lib.mkForce null; # Home Manager provides it
+  };
   programs.noisetorch.enable = true;
   programs.zsh.enable = true;
 
@@ -43,7 +46,6 @@
     pulsemixer
     qalculate-qt
     qbittorrent
-    revanced-cli
     satty
     wl-clipboard-rs
   ];

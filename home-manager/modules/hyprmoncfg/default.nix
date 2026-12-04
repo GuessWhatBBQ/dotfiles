@@ -77,7 +77,7 @@ let
 in
 {
   home.packages = [
-    pkgs.unstable.modified.hyprmoncfg
+    pkgs.hyprmoncfg
   ];
 
   xdg.configFile = {

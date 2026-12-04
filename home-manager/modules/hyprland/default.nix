@@ -90,7 +90,7 @@ let
     (uwsmShell "${pkgs.awww}/bin/awww-daemon && ${pkgs.awww}/bin/awww img ${autumnfeels}")
     (uwsmApp "${pkgs.kdePackages.polkit-kde-agent-1}/libexec/polkit-kde-authentication-agent-1")
     (uwsmApp "${pkgs.kdePackages.kwallet-pam}/libexec/pam_kwallet_init")
-    (uwsmApp "${pkgs.unstable.modified.hyprmoncfg}/bin/hyprmoncfgd --power-aware-refresh")
+    (uwsmApp "${pkgs.hyprmoncfg}/bin/hyprmoncfgd --power-aware-refresh")
   ];
 in
 {

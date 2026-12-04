@@ -2,12 +2,16 @@
   description = "Your new nix config";
 
   inputs = {
-    # Nixpkgs
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
+    bootvine = {
+      url = "git+https://codeberg.org/wvhulle/bootvine";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
-    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
+    catppuccin = {
+      url = "github:catppuccin/nix/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
-    # Home manager
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -18,27 +22,16 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    ags = {
-      url = "github:Aylur/ags";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    catppuccin = {
-      url = "github:catppuccin/nix/release-26.11";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     nix4nvchad = {
       url = "github:nix-community/nix4nvchad";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    noctalia.url = "github:noctalia-dev/noctalia/cachix";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 
-    bootvine = {
-      url = "git+https://codeberg.org/wvhulle/bootvine";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
+
+    noctalia.url = "github:noctalia-dev/noctalia/cachix";
   };
 
   outputs =
