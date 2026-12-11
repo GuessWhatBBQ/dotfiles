@@ -13,8 +13,8 @@ let
   watched = [
     {
       attr = "bootvine";
-      version = "0.1.6";
-      feature = "kmscon with fontconfig glyph probing";
+      version = "0.3.0";
+      feature = "base16 themes (services.bootvine.theme) and kmscon mode in the NixOS module";
       input = "bootvine";
     }
   ];

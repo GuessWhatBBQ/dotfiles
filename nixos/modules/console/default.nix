@@ -5,48 +5,20 @@
   pkgs,
   ...
 }:
-let
-  colors =
-    (lib.importJSON "${config.catppuccin.sources.palette}/palette.json")
-    .${config.catppuccin.flavor}.colors;
-  rgb = name: with colors.${name}.rgb; "${toString r}, ${toString g}, ${toString b}";
-
-  palette = {
-    black = "surface1";
-    red = "red";
-    green = "green";
-    yellow = "yellow";
-    blue = "blue";
-    magenta = "pink";
-    cyan = "teal";
-    light-grey = "subtext1";
-    dark-grey = "surface2";
-    light-red = "red";
-    light-green = "green";
-    light-yellow = "yellow";
-    light-blue = "blue";
-    light-magenta = "pink";
-    light-cyan = "teal";
-    white = "subtext0";
-    foreground = "text";
-    background = "base";
-  };
-in
 {
   imports = [
     inputs.bootvine.nixosModules.default
-    # palette only; catppuccin.enable stays off
     inputs.catppuccin.nixosModules.catppuccin
   ];
 
   catppuccin = {
     flavor = "mocha";
-    # silences catppuccin/nix's auto-enroll warning
     autoEnable = false;
   };
 
   services.bootvine = {
     enable = true;
+    theme.name = "catppuccin-${config.catppuccin.flavor}";
     settings.timing = {
       keep-final-frame-for = "1500ms";
       wait-for-display-manager = "10s";
@@ -88,9 +60,7 @@ in
       font-size = 20;
       term = "xterm-256color";
       sb-size = 10000;
-      palette = "custom";
-    }
-    // lib.mapAttrs' (slot: color: lib.nameValuePair "palette-${slot}" (rgb color)) palette;
+    };
   };
 
   fonts.packages = [ pkgs.nerd-fonts.fira-code ];
