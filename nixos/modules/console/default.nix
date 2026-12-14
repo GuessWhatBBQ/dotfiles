@@ -8,17 +8,10 @@
 {
   imports = [
     inputs.bootvine.nixosModules.default
-    inputs.catppuccin.nixosModules.catppuccin
   ];
-
-  catppuccin = {
-    flavor = "mocha";
-    autoEnable = false;
-  };
 
   services.bootvine = {
     enable = true;
-    theme.name = "catppuccin-${config.catppuccin.flavor}";
     settings.timing = {
       keep-final-frame-for = "1500ms";
       wait-for-display-manager = "10s";

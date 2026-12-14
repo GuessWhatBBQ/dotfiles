@@ -14,7 +14,7 @@ let
     {
       attr = "bootvine";
       version = "0.3.0";
-      feature = "base16 themes (services.bootvine.theme) and kmscon mode in the NixOS module";
+      feature = "kmscon mode in the NixOS module";
       input = "bootvine";
     }
   ];
